@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 
+import { OptimizedImg } from '@/components/optimized-img'
 import { VideoPlayButton } from '@/components/video-play-button'
 import { withBasePath } from '@/lib/paths'
 import { ContactCtaSection } from '@/components/contact-cta-section'
@@ -108,9 +109,10 @@ export function AboutView() {
               style={{ animationDelay: '200ms' }}
             >
               <div className="relative w-full aspect-video overflow-hidden bg-black">
-                <img
-                  src={withBasePath('/doublage-5.png')}
+                <OptimizedImg
+                  src="/qu-est-ce-que-le-doublage.jpg"
                   alt="Qu’est-ce que le doublage"
+                  priority
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
@@ -189,8 +191,8 @@ export function AboutView() {
               >
                 {!isVideoPlaying ? (
                   <>
-                    <img
-                      src={withBasePath('/couverture-le-principe.png')}
+                    <OptimizedImg
+                      src="/couverture-le-principe.jpg"
                       alt="Présentation Vidéo"
                       className="absolute inset-0 h-full w-full object-cover md:scale-105"
                     />
@@ -202,6 +204,8 @@ export function AboutView() {
                     className="absolute inset-0 h-full w-full object-cover"
                     controls
                     autoPlay
+                    playsInline
+                    preload="none"
                   />
                 )}
               </div>

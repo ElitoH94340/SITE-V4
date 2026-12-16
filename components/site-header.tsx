@@ -84,6 +84,7 @@ export function SiteHeader() {
         <div className="site-header-desktop-group">
           <Link
             href="/"
+            prefetch={false}
             aria-label="Retour à l'accueil"
             className="site-header-brand"
             onClick={() => setMenuOpen(false)}
@@ -116,6 +117,7 @@ export function SiteHeader() {
                   <li key={item.id}>
                     <Link
                       href={item.href}
+                      prefetch={false}
                       aria-current={isActive ? 'page' : undefined}
                       className={cn(
                         'site-nav-link',
@@ -174,6 +176,7 @@ export function SiteHeader() {
               <li key={item.id}>
                 <Link
                   href={item.href}
+                  prefetch={false}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => setMenuOpen(false)}
                   className={cn(

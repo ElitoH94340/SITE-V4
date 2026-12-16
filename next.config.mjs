@@ -1,7 +1,14 @@
 const repo = 'SITE-V4'
 
-const isGithubPages = process.env.GITHUB_PAGES === 'true'
-const basePath = isGithubPages ? `/${repo}` : ''
+/**
+ * GITHUB_PAGES=true → sous-chemin /SITE-V4 (elitoh94340.github.io/SITE-V4/)
+ * GITHUB_PAGES_CUSTOM_DOMAIN=true → racine (doublagetournezbobines.fr)
+ * sinon → racine (build local / IONOS)
+ */
+const isProjectSubpath =
+  process.env.GITHUB_PAGES === 'true' &&
+  process.env.GITHUB_PAGES_CUSTOM_DOMAIN !== 'true'
+const basePath = isProjectSubpath ? `/${repo}` : ''
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

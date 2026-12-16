@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { ContactCtaSection } from '@/components/contact-cta-section'
+import { OptimizedImg } from '@/components/optimized-img'
 import { VideoPlayButton } from '@/components/video-play-button'
 import { FORMULAS, type Formula, type FormulaId } from '@/lib/formulas'
 import { withBasePath } from '@/lib/paths'
@@ -25,7 +26,7 @@ function getFormulaMedia(index: number) {
     index === 0
       ? '/couverture-immersion.png'
       : index === 1
-        ? '/couverture-immersion-filmee.png'
+        ? '/couverture-immersion-filmée.png'
         : '/couverture-captation.png'
 
   return { videoSrc, coverSrc }
@@ -101,10 +102,12 @@ function PhotoTriptych({
   photos,
   alt,
   mainObjectPosition = 'center',
+  priorityMain = false,
 }: {
   photos: [string | null, string | null, string | null]
   alt: string
   mainObjectPosition?: string
+  priorityMain?: boolean
 }) {
   const [main, second, third] = photos
 
@@ -112,9 +115,10 @@ function PhotoTriptych({
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 lg:gap-5 w-full items-stretch">
       <div className="relative w-full aspect-[3/4] overflow-hidden bg-black">
         {main ? (
-          <img
-            src={withBasePath(main)}
+          <OptimizedImg
+            src={main}
             alt={alt}
+            priority={priorityMain}
             className="absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: mainObjectPosition }}
           />
@@ -127,8 +131,8 @@ function PhotoTriptych({
             className="relative w-full aspect-[4/3] md:aspect-auto md:flex-1 md:min-h-0 overflow-hidden bg-black"
           >
             {photo ? (
-              <img
-                src={withBasePath(photo)}
+              <OptimizedImg
+                src={photo}
                 alt={`${alt} ${index + 2}`}
                 className="absolute inset-0 h-full w-full object-cover"
               />
@@ -194,9 +198,10 @@ function FormulaSection({
               <div className="relative w-full aspect-video overflow-hidden bg-black cursor-pointer group">
                 {!isPlaying ? (
                   <>
-                    <img
-                      src={withBasePath(coverSrc)}
+                    <OptimizedImg
+                      src={coverSrc}
                       alt={`Couverture de ${formula.title}`}
+                      priority={index === 0}
                       className="absolute inset-0 h-full w-full object-cover"
                       onClick={() => onPlay(formula.id)}
                     />
@@ -220,15 +225,17 @@ function FormulaSection({
                     controls
                     autoPlay
                     playsInline
+                    preload="none"
                     onPause={() => onPause(formula.id)}
                   />
                 )}
               </div>
 
               <div className="relative w-full aspect-video overflow-hidden bg-black">
-                <img
-                  src={withBasePath(photoSrc)}
+                <OptimizedImg
+                  src={photoSrc}
                   alt={formula.title}
+                  priority={index === 0}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
@@ -263,6 +270,7 @@ function FormulaSection({
                 <div className="col-start-2 min-w-0 w-full max-w-full @container">
                   <Link
                     href="/#contact"
+                    prefetch={false}
                     className={`${FORMULA_DEVIS_CTA_CLASS} ${theme.chip}`}
                   >
                     Devis disponible sur demande
@@ -360,6 +368,7 @@ export function FormulasView() {
               <PhotoTriptych
                 photos={FORMULAS_INTRO_PHOTOS}
                 alt="Nos offres"
+                priorityMain
               />
 
               <div className="absolute left-[-4%] sm:left-[-3%] top-[52%] sm:top-[55%] z-20 pointer-events-none w-[70%] sm:w-[58%] lg:w-[48%] -translate-y-1/2 -rotate-2">

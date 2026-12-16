@@ -182,7 +182,10 @@ const TABS: Tab[] = [
       },
     ],
     mediaList: [
-      { video: '/video-lycee-main.mp4', photo: '/photo-lycee-main.jpg' },
+      {
+        video: '/lycée-module-3.mp4',
+        photo: '/couverture-lycée-module-3.jpg',
+      },
     ],
   },
 ]
@@ -267,6 +270,8 @@ function FactoryMediaSlide({
             className="absolute inset-0 h-full w-full object-cover"
             controls
             autoPlay
+            playsInline
+            preload="none"
           />
         )}
       </div>
@@ -668,6 +673,8 @@ function FactoryModuleMedia({
             className="absolute inset-0 h-full w-full object-cover"
             controls
             autoPlay
+            playsInline
+            preload="none"
           />
         )}
       </div>
@@ -815,6 +822,7 @@ function FactoryModulePanel({
 
       <Link
         href="/formules/"
+        prefetch={false}
         className={`${TYPO_TITLE_CLASS} inline-block w-fit shrink-0 self-start whitespace-nowrap uppercase leading-none bg-white pl-[3px] pr-[23px] py-px xl:pr-[43px] text-black no-underline transition-colors duration-300 cursor-pointer hover:bg-[#f58220] hover:text-white`}
         style={TYPO_TITLE}
       >

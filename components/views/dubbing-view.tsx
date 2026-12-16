@@ -373,6 +373,8 @@ export function DubbingView() {
                       className="absolute inset-0 h-full w-full object-contain"
                       controls
                       autoPlay
+                      playsInline
+                      preload="none"
                     />
                   )}
                 </div>
@@ -425,6 +427,8 @@ export function DubbingView() {
                     className="absolute inset-0 h-full w-full object-cover"
                     controls
                     autoPlay
+                    playsInline
+                    preload="none"
                   />
                 )}
               </div>
@@ -509,6 +513,8 @@ export function DubbingView() {
                     className="absolute inset-0 h-full w-full object-cover"
                     controls
                     autoPlay
+                    playsInline
+                    preload="none"
                   />
                 )}
               </div>
@@ -641,6 +647,7 @@ export function DubbingView() {
                 <Link
                   key={formula.id}
                   href={`/formules#${formula.id}`}
+                  prefetch={false}
                   className="group block cursor-pointer no-underline 2xl:h-full"
                 >
                   <div className="relative isolate flex flex-col items-start overflow-hidden border-[3px] border-white bg-black p-5 text-left transition-[border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-6 2xl:h-full 2xl:p-8 group-hover:border-[#f58220] group-hover:bg-[#f58220]">

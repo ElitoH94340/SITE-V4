@@ -1,3 +1,8 @@
 node_modules/
 .next/
+out/
 .DS_Store
+scripts/ionos.local.env
+backups-ionos/
+backups-perf/
+deploy-ionos-upload.log
