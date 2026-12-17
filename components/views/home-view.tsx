@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Volume2, VolumeX, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react'
 import { ContactSection } from '@/components/contact-section'
+import { OptimizedImg } from '@/components/optimized-img'
 import { DrawingLogo } from '@/components/drawing-logo'
 import {
   ORIGIN_RECTANGLE_STYLE,
   RectangleLines,
 } from '@/components/rectangle-lines'
+import { useDeferredVideoSrc } from '@/hooks/use-deferred-video-src'
 import { withBasePath } from '@/lib/paths'
 import {
   TYPO_BLOCK_BODY_CLASS,
@@ -47,6 +49,10 @@ const teamRoles = [
 
 export function HomeView() {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const heroVideoSrc = useDeferredVideoSrc(
+    '/TB_VIDEO_PRESENTATION.mp4',
+    videoRef,
+  )
 
   const [isMuted, setIsMuted] = useState(true)
   const [hasEnded, setHasEnded] = useState(false)
@@ -68,6 +74,12 @@ export function HomeView() {
     setHasEnded(false)
     void video.play()
   }
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !heroVideoSrc) return
+    void video.play().catch(() => {})
+  }, [heroVideoSrc])
 
   const handleScrollButtonClick = () => {
     if (!isAtTop) {
@@ -189,18 +201,15 @@ export function HomeView() {
           <div className="relative mt-8 aspect-video w-full max-w-[calc(70svh*16/9)] overflow-hidden bg-black sm:mt-10">
             <video
               ref={videoRef}
+              src={heroVideoSrc}
               autoPlay
               muted
               playsInline
+              preload="none"
               onEnded={() => setHasEnded(true)}
               onPlay={() => setHasEnded(false)}
               className="absolute inset-0 h-full w-full scale-[1.05] border-0 bg-black object-cover outline-none"
-            >
-              <source
-                src={withBasePath('/TB_VIDEO_PRESENTATION.mp4')}
-                type="video/mp4"
-              />
-            </video>
+            />
 
             {hasEnded && (
               <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/35">
@@ -306,8 +315,8 @@ export function HomeView() {
                 style={{ animationDelay: '200ms' }}
               >
                 <div className="relative w-full aspect-video overflow-hidden bg-black">
-                  <img
-                    src={withBasePath('/doublage-1.png')}
+                  <OptimizedImg
+                    src="/doublage-1.png"
                     alt="Vivez une expérience inoubliable"
                     className="absolute inset-0 h-full w-full object-cover"
                   />

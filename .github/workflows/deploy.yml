@@ -2,8 +2,18 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [Elliot, main]
   workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: >-
+          project-site = github.io/SITE-V4 (basePath /SITE-V4).
+          custom-domain = racine + CNAME doublagetournezbobines.fr
+        type: choice
+        options:
+          - project-site
+          - custom-domain
+        default: project-site
 
 permissions:
   contents: read
@@ -17,6 +27,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    env:
+      DEPLOY_TARGET: >-
+        ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_target || 'project-site' }}
 
     steps:
       - name: Checkout
@@ -48,7 +62,12 @@ jobs:
         run: pnpm build
         env:
           GITHUB_PAGES: 'true'
+          GITHUB_PAGES_CUSTOM_DOMAIN: ${{ env.DEPLOY_TARGET == 'custom-domain' && 'true' || '' }}
           NEXT_PUBLIC_REPO_NAME: ${{ github.event.repository.name }}
+
+      - name: Add CNAME for custom domain
+        if: env.DEPLOY_TARGET == 'custom-domain'
+        run: echo "doublagetournezbobines.fr" > out/CNAME
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

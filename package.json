@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:ionos": "next build",
+    "deploy:ionos:list": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/deploy-ionos.ps1 -ListRemote -SkipBuild",
     "start": "next start",
     "lint": "eslint ."
   },

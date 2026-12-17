@@ -3,7 +3,10 @@ import type { Metadata, Viewport } from 'next'
 import { Instrument_Serif, Geist } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { withBasePath } from '@/lib/paths'
 import './globals.css'
+
+const FAVICON = withBasePath('/tournez bobines logo 3.png')
 
 const geist = Geist({
   subsets: ['latin'],
@@ -25,11 +28,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/tournez bobines logo 3.png`,
+        url: FAVICON,
         type: 'image/png',
       },
     ],
-    apple: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/tournez bobines logo 3.png`,
+    apple: FAVICON,
   },
 }
 

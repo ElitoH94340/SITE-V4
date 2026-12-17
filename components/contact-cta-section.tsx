@@ -47,6 +47,7 @@ export function ContactCtaSection({
   const contactButton = (
     <Link
       href="/#contact"
+      prefetch={false}
       className={`${TYPO_TITLE_CLASS} inline-block w-fit shrink-0 pl-[3px] pr-[23px] py-px xl:pr-[43px] no-underline transition-colors duration-300 cursor-pointer uppercase ${theme.button}`}
       style={TYPO_TITLE}
     >

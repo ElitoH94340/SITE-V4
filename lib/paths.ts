@@ -1,4 +1,4 @@
-/** Préfixe les chemins public/ pour GitHub Pages (basePath). */
+/** Préfixe public/ : vide (domaine perso / IONOS), /SITE-V4 (github.io/SITE-V4). */
 export function withBasePath(path: string) {
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
   if (path.startsWith('http')) return path

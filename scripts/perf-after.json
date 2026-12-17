@@ -1,0 +1,423 @@
+[
+  {
+    "url": "https://doublagetournezbobines.fr/formules/",
+    "domcontentloaded_ms": 38875,
+    "after_wait_ms": 40891,
+    "request_count": 23,
+    "video_requests": 0,
+    "video_urls": [],
+    "total_bytes_known": 12492595,
+    "by_resource_type": {
+      "document": 1,
+      "font": 2,
+      "image": 8,
+      "script": 11,
+      "stylesheet": 1
+    },
+    "largest": [
+      {
+        "url": "https://doublagetournezbobines.fr/nocturne-2.png",
+        "status": 200,
+        "type": "image",
+        "size": 2488824
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/couverture-captation.png",
+        "status": 200,
+        "type": "image",
+        "size": 2128330
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/doublage-7.png",
+        "status": 200,
+        "type": "image",
+        "size": 1941309
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/technique-4.png",
+        "status": 200,
+        "type": "image",
+        "size": 1931916
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/classe-5.png",
+        "status": 200,
+        "type": "image",
+        "size": 1805802
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/couverture-immersion.png",
+        "status": 200,
+        "type": "image",
+        "size": 1501830
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/couverture-immersion-film%C3%A9e.png",
+        "status": 200,
+        "type": "image",
+        "size": 508229
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0ih4yk4ye~.0u.js",
+        "status": 200,
+        "type": "script",
+        "size": 47866
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/media/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2",
+        "status": 200,
+        "type": "font",
+        "size": 29288
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0eohh64.fzdin.css",
+        "status": 200,
+        "type": "stylesheet",
+        "size": 16557
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0oj_gqyj_v382.js",
+        "status": 200,
+        "type": "script",
+        "size": 15130
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2",
+        "status": 200,
+        "type": "font",
+        "size": 15040
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0w5vc~1ntbp3o.js",
+        "status": 200,
+        "type": "script",
+        "size": 11583
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0r1yg2kpr0lr_.js",
+        "status": 200,
+        "type": "script",
+        "size": 10852
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0-cvt18tmq9rd.js",
+        "status": 200,
+        "type": "script",
+        "size": 9797
+      }
+    ]
+  },
+  {
+    "url": "https://doublagetournezbobines.fr/",
+    "domcontentloaded_ms": 45265,
+    "after_wait_ms": 47272,
+    "request_count": 17,
+    "video_requests": 0,
+    "video_urls": [],
+    "total_bytes_known": 2360237,
+    "by_resource_type": {
+      "document": 1,
+      "font": 2,
+      "image": 2,
+      "script": 11,
+      "stylesheet": 1
+    },
+    "largest": [
+      {
+        "url": "https://doublagetournezbobines.fr/doublage-1.png",
+        "status": 200,
+        "type": "image",
+        "size": 2159961
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0ih4yk4ye~.0u.js",
+        "status": 200,
+        "type": "script",
+        "size": 47866
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/media/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2",
+        "status": 200,
+        "type": "font",
+        "size": 29288
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0szgaz55gr01r.js",
+        "status": 200,
+        "type": "script",
+        "size": 16639
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0eohh64.fzdin.css",
+        "status": 200,
+        "type": "stylesheet",
+        "size": 16557
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0oj_gqyj_v382.js",
+        "status": 200,
+        "type": "script",
+        "size": 15130
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2",
+        "status": 200,
+        "type": "font",
+        "size": 15040
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/",
+        "status": 200,
+        "type": "document",
+        "size": 12634
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0w5vc~1ntbp3o.js",
+        "status": 200,
+        "type": "script",
+        "size": 11583
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0r1yg2kpr0lr_.js",
+        "status": 200,
+        "type": "script",
+        "size": 10852
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0-cvt18tmq9rd.js",
+        "status": 200,
+        "type": "script",
+        "size": 9797
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0hmq1-zls21i4.js",
+        "status": 200,
+        "type": "script",
+        "size": 8281
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/turbopack-11rx8rbh54_jx.js",
+        "status": 200,
+        "type": "script",
+        "size": 4500
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/logo-fond-transparent-7.svg",
+        "status": 200,
+        "type": "image",
+        "size": 1800
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_vercel/insights/script.js",
+        "status": 301,
+        "type": "script",
+        "size": 309
+      }
+    ]
+  },
+  {
+    "url": "https://doublagetournezbobines.fr/doublage/",
+    "domcontentloaded_ms": 56243,
+    "after_wait_ms": 58259,
+    "request_count": 58,
+    "video_requests": 0,
+    "video_urls": [],
+    "total_bytes_known": 12834564,
+    "by_resource_type": {
+      "document": 1,
+      "font": 2,
+      "image": 9,
+      "stylesheet": 1,
+      "script": 12,
+      "fetch": 33
+    },
+    "largest": [
+      {
+        "url": "https://doublagetournezbobines.fr/barnum-1.png",
+        "status": 200,
+        "type": "image",
+        "size": 2790459
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/technique-2.png",
+        "status": 200,
+        "type": "image",
+        "size": 2494748
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/enfants-3.png",
+        "status": 200,
+        "type": "image",
+        "size": 2427207
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/doublage-6.png",
+        "status": 200,
+        "type": "image",
+        "size": 2138587
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/couverture-le-deroule.png",
+        "status": 200,
+        "type": "image",
+        "size": 1471299
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/experience-1.png",
+        "status": 200,
+        "type": "image",
+        "size": 1033364
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/couverture-doublage-pour-tous.jpg",
+        "status": 200,
+        "type": "image",
+        "size": 154613
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/couverture-s-amuser-a-doubler.webp",
+        "status": 200,
+        "type": "image",
+        "size": 54998
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0ih4yk4ye~.0u.js",
+        "status": 200,
+        "type": "script",
+        "size": 47866
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/media/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2",
+        "status": 200,
+        "type": "font",
+        "size": 29288
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0j0cuxx436n-_.css",
+        "status": 200,
+        "type": "stylesheet",
+        "size": 18159
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0-eje05rzpl2v.js",
+        "status": 200,
+        "type": "script",
+        "size": 16397
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0oj_gqyj_v382.js",
+        "status": 200,
+        "type": "script",
+        "size": 15130
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2",
+        "status": 200,
+        "type": "font",
+        "size": 15040
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/",
+        "status": 200,
+        "type": "fetch",
+        "size": 12634
+      }
+    ]
+  },
+  {
+    "url": "https://doublagetournezbobines.fr/quest-ce-que-le-doublage/",
+    "domcontentloaded_ms": 24796,
+    "after_wait_ms": 26801,
+    "request_count": 17,
+    "video_requests": 0,
+    "video_urls": [],
+    "total_bytes_known": 324814,
+    "by_resource_type": {
+      "document": 1,
+      "font": 1,
+      "stylesheet": 1,
+      "script": 7,
+      "image": 7
+    },
+    "largest": [
+      {
+        "url": "https://doublagetournezbobines.fr/couverture-le-principe.jpg",
+        "status": 200,
+        "type": "image",
+        "size": 118185
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0ih4yk4ye~.0u.js",
+        "status": 200,
+        "type": "script",
+        "size": 47866
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/logos-02.svg",
+        "status": 200,
+        "type": "image",
+        "size": 38827
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/media/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2",
+        "status": 200,
+        "type": "font",
+        "size": 29288
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0eohh64.fzdin.css",
+        "status": 200,
+        "type": "stylesheet",
+        "size": 16557
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0oj_gqyj_v382.js",
+        "status": 200,
+        "type": "script",
+        "size": 15130
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/logos-03.svg",
+        "status": 200,
+        "type": "image",
+        "size": 13997
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0w5vc~1ntbp3o.js",
+        "status": 200,
+        "type": "script",
+        "size": 11583
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0-cvt18tmq9rd.js",
+        "status": 200,
+        "type": "script",
+        "size": 9797
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/0oq.3k-vd3h5u.js",
+        "status": 200,
+        "type": "script",
+        "size": 6555
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/logos-05.svg",
+        "status": 200,
+        "type": "image",
+        "size": 6419
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/quest-ce-que-le-doublage/",
+        "status": 200,
+        "type": "document",
+        "size": 6110
+      },
+      {
+        "url": "https://doublagetournezbobines.fr/_next/static/chunks/turbopack-11rx8rbh54_jx.js",
+        "status": 200,
+        "type": "script",
+        "size": 4500
+      }
+    ]
+  }
+]
