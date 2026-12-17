@@ -180,7 +180,7 @@ export function HomeView() {
       `}</style>
 
       {/* HERO */}
-      <section data-header-surface="dark" className="relative z-0 flex w-full min-h-[100svh] flex-col bg-black pt-[90px] min-[1024px]:max-[1439px]:pt-[80px] min-[1440px]:pt-[150px]">
+      <section data-header-surface="dark" className="relative z-0 flex w-full flex-col bg-black pt-[90px] min-[1024px]:max-[1439px]:pt-[80px] min-[1440px]:pt-[150px] lg:min-h-[100svh]">
         <div className="flex w-full flex-col items-center px-4 pt-6 sm:px-8 sm:pt-10">
           <h1 className="text-center text-[26px] font-bold leading-[1.2] tracking-[0.01em] text-white animate-fade-in-delay">
             TOURNEZ BOBINES - LE DOUBLAGE
@@ -234,27 +234,31 @@ export function HomeView() {
         </div>
 
         {/* BOUTON SCROLL INITIAL */}
-        {isAtTop && (
-          <div
-            className="mt-auto flex justify-center pb-6 pt-8 pointer-events-auto animate-fade-in-delay"
-            style={{
-              animationDelay: hasScrolled ? '0s' : '0.8s',
-            }}
-          >
-            <button
-              onClick={handleScrollButtonClick}
-              className="group flex items-center justify-center text-[#f58220] cursor-pointer"
-              aria-label="Descendre au contenu"
+        {/* La zone garde sa hauteur même quand la flèche est masquée :
+            sinon la section rétrécit pendant le scroll et fausse l'arrivée. */}
+        <div className="mt-4 box-content flex h-[60px] justify-center pb-8 pt-0 sm:h-[70px] lg:mt-auto lg:pb-6 lg:pt-8">
+          {isAtTop && (
+            <div
+              className="pointer-events-auto animate-fade-in-delay"
+              style={{
+                animationDelay: hasScrolled ? '0s' : '0.8s',
+              }}
             >
-              <ChevronDown
-                className="size-[60px] sm:size-[70px] transition-transform duration-300 group-hover:translate-y-2 group-active:translate-y-3"
-                strokeWidth={3}
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-            </button>
-          </div>
-        )}
+              <button
+                onClick={handleScrollButtonClick}
+                className="group flex items-center justify-center text-[#f58220] cursor-pointer"
+                aria-label="Descendre au contenu"
+              >
+                <ChevronDown
+                  className="size-[60px] sm:size-[70px] transition-transform duration-300 group-hover:translate-y-2 group-active:translate-y-3"
+                  strokeWidth={3}
+                  strokeLinecap="square"
+                  strokeLinejoin="miter"
+                />
+              </button>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* BOUTON SCROLL FLOTTANT HAUT */}
@@ -384,7 +388,7 @@ export function HomeView() {
                 className="mt-10 sm:mt-14 xl:mt-16 relative w-full animate-text-sweep cursor-default pointer-events-none"
                 style={{ animationDelay: '400ms' }}
               >
-                <div className="grid grid-cols-3 items-start gap-4 sm:gap-6 lg:gap-5 xl:gap-10 w-full min-w-0">
+                <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-3 sm:gap-6 lg:gap-5 xl:gap-10 w-full min-w-0">
                   {teamRoles.map((role) => (
                     <div
                       key={role.id}
@@ -393,7 +397,7 @@ export function HomeView() {
                       <RectangleLines
                         lines={role.titleLines}
                         theme="orange"
-                        className={`shrink-0 min-h-[calc(2*(1.15em+2px)+5px)] ${TYPO_BLOCK_SUBTITLE_CLASS}`}
+                        className={`shrink-0 sm:min-h-[calc(2*(1.15em+2px)+5px)] ${TYPO_BLOCK_SUBTITLE_CLASS}`}
                         lineClassName={TYPO_BLOCK_SUBTITLE_CLASS}
                       />
 

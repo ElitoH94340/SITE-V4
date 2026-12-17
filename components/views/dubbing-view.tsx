@@ -560,17 +560,14 @@ export function DubbingView() {
               className="mt-10 sm:mt-14 xl:mt-16 relative w-full animate-text-sweep cursor-default pointer-events-none"
               style={{ animationDelay: '400ms' }}
             >
-              <div className="grid grid-cols-3 items-start gap-4 sm:gap-6 lg:gap-5 xl:gap-10 w-full min-w-0">
+              <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-3 sm:gap-6 lg:gap-5 xl:gap-10 w-full min-w-0">
                 {materialCards.map((card) => (
                   <div
                     key={card.id}
                     className="relative flex min-w-0 flex-col text-left justify-start"
                   >
                     <div
-                      className={`flex flex-col items-start gap-[5px] shrink-0 ${TYPO_BLOCK_SUBTITLE_CLASS}`}
-                      style={{
-                        minHeight: 'calc(2 * (1.15em + 2px) + 5px)',
-                      }}
+                      className={`flex flex-col items-start gap-[5px] shrink-0 sm:min-h-[calc(2*(1.15em+2px)+5px)] ${TYPO_BLOCK_SUBTITLE_CLASS}`}
                     >
                       {card.titleLines.map((line) => (
                         <span

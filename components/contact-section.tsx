@@ -450,7 +450,7 @@ function ContactSectionStacked({ idPrefix }: { idPrefix: string }) {
   return (
     <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start lg:pr-[100px]">
       <div
-        className="lg:col-span-4 lg:sticky site-sticky-offset z-30 animate-text-sweep lg:pl-[45px] pointer-events-none self-start"
+        className="lg:col-span-4 lg:sticky site-sticky-offset z-30 animate-text-sweep pl-4 sm:pl-6 lg:pl-[45px] pointer-events-none self-start"
       >
         <ContactTitle />
       </div>

@@ -13,11 +13,11 @@ const partners = [
 export function SiteFooter() {
   return (
     <footer className="bg-black py-2 sm:py-2.5 min-[1440px]:py-3 px-4 sm:px-6 lg:px-8 min-[1440px]:px-12 border-t border-neutral-900">
-      <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-4 min-[1440px]:gap-x-8 items-center">
+      <div className="w-full grid grid-cols-3 lg:grid-cols-6 gap-x-2 gap-y-2 sm:gap-x-5 sm:gap-y-4 min-[1440px]:gap-x-8 items-center">
         {partners.map((partner) => (
           <div
             key={partner.name}
-            className="flex h-[clamp(4rem,10vw,4.5rem)] min-[1440px]:h-[clamp(5rem,12vw,6rem)] w-full items-center justify-center"
+            className="flex aspect-[220/96] w-full items-center justify-center sm:aspect-auto sm:h-[clamp(4rem,10vw,4.5rem)] min-[1440px]:h-[clamp(5rem,12vw,6rem)]"
           >
             <Image
               src={withBasePath(partner.src)}

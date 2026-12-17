@@ -383,7 +383,7 @@ function EventCard({
       className={[
         'group/card shrink-0 flex flex-col text-left cursor-pointer transition-colors duration-300',
         width <= 0
-          ? 'w-[calc(50%-1rem)] sm:w-[calc(50%-1.25rem)] lg:w-[calc(50%-1.5rem)]'
+          ? 'w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(50%-1.5rem)]'
           : '',
         isDark
           ? 'bg-white text-black hover:bg-[#f58220]'
@@ -477,9 +477,14 @@ function EventsCarousel({
 
     const styles = getComputedStyle(track)
     const gap = Number.parseFloat(styles.columnGap || styles.gap || '40') || 40
-    const nextCardWidth = Math.max(0, (viewport.clientWidth - gap) / 2)
+    // Mobile (< 640 px) : une seule carte par vue, sinon elles sont coupées.
+    const perView = window.matchMedia('(max-width: 639px)').matches ? 1 : 2
+    const nextCardWidth = Math.max(
+      0,
+      (viewport.clientWidth - gap * (perView - 1)) / perView,
+    )
     const nextStep = nextCardWidth + gap
-    const nextMax = Math.max(0, events.length - 2)
+    const nextMax = Math.max(0, events.length - perView)
 
     setCardWidth(nextCardWidth)
     setStep(nextStep)
@@ -524,9 +529,12 @@ function EventsCarousel({
           type="button"
           onClick={() => scrollByCard(-1)}
           aria-label="Événements précédents"
-          className={`${chevronClass} absolute left-0 top-1/2 z-20 -translate-x-full -translate-y-1/2 pr-3 sm:pr-4`}
+          className={`${chevronClass} absolute left-0 top-1/2 z-20 -translate-x-full -translate-y-1/2 pr-1.5 sm:pr-3 lg:pr-4`}
         >
-          <SharpChevron direction="left" />
+          <SharpChevron
+            direction="left"
+            className="h-[26px] w-[22px] sm:h-[37px] sm:w-[32px] lg:h-[42px] lg:w-[36px]"
+          />
         </button>
       ) : null}
 
@@ -553,9 +561,12 @@ function EventsCarousel({
           type="button"
           onClick={() => scrollByCard(1)}
           aria-label="Événements suivants"
-          className={`${chevronClass} absolute right-0 top-1/2 z-20 translate-x-full -translate-y-1/2 pl-3 sm:pl-4`}
+          className={`${chevronClass} absolute right-0 top-1/2 z-20 translate-x-full -translate-y-1/2 pl-1.5 sm:pl-3 lg:pl-4`}
         >
-          <SharpChevron direction="right" />
+          <SharpChevron
+            direction="right"
+            className="h-[26px] w-[22px] sm:h-[37px] sm:w-[32px] lg:h-[42px] lg:w-[36px]"
+          />
         </button>
       ) : null}
     </div>

@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from 'react'
 import Link from 'next/link'
@@ -552,8 +553,14 @@ function FactoryModuleBlock({
 
   return (
     <div
-      className={`flex min-h-0 min-w-0 flex-col ${tones[tone]} ${className}`}
-      style={minHeight ? { minHeight: `${minHeight}px` } : undefined}
+      className={`flex min-h-0 min-w-0 flex-col ${tones[tone]} ${
+        minHeight ? 'sm:min-h-[var(--factory-min-h)]' : ''
+      } ${className}`}
+      style={
+        minHeight
+          ? ({ '--factory-min-h': `${minHeight}px` } as CSSProperties)
+          : undefined
+      }
     >
       {children}
     </div>
@@ -733,14 +740,15 @@ function FactoryModulePanel({
 
   return (
     <div className="flex w-full flex-col gap-3 sm:gap-4">
-      <div className="grid w-full grid-cols-2 gap-4 sm:gap-5 xl:gap-6">
+      <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:gap-6">
         {/* 1 — titre (colonne gauche, alignée sur Objectifs) */}
         <div
           ref={aspectCellRef}
-          className={`${FACTORY_ASPECT_CELL_CLASS} @container relative z-10 overflow-visible bg-black`}
-          style={{ containerType: 'size' }}
+          className={`${FACTORY_ASPECT_CELL_CLASS} max-sm:aspect-auto @container sm:[container-type:size] relative z-10 overflow-visible bg-black ${
+            currentModule.desc ? 'max-sm:-mb-3' : ''
+          }`}
         >
-          <FactoryModuleBlock tone="hero" className="h-full min-h-full justify-between overflow-visible">
+          <FactoryModuleBlock tone="hero" className="overflow-visible max-sm:justify-start sm:h-full sm:min-h-full sm:justify-between">
             <div className="flex w-full min-w-0 flex-col items-start justify-start gap-[clamp(0.4rem,2.5cqi,0.85rem)] 2xl:gap-5">
               <div className="relative z-20 w-full min-w-0 origin-top-left -rotate-2 overflow-visible uppercase">
                 <FactoryChipLines
@@ -757,7 +765,7 @@ function FactoryModulePanel({
             {currentModule.desc ? (
               <p
                 lang="fr"
-                className={`mt-auto w-full min-w-0 text-pretty leading-[1.25] text-white italic hyphens-none max-2xl:[overflow-wrap:normal] max-2xl:[word-break:normal] ${TYPO_BLOCK_SUBTEXT_CLASS}`}
+                className={`mt-6 w-full min-w-0 text-pretty leading-[1.25] text-white italic sm:mt-auto hyphens-none max-2xl:[overflow-wrap:normal] max-2xl:[word-break:normal] ${TYPO_BLOCK_SUBTEXT_CLASS}`}
               >
                 {currentModule.desc}
               </p>
@@ -802,7 +810,7 @@ function FactoryModulePanel({
 
         {/* 5 — subDesc */}
         {currentModule.subDesc ? (
-          <div className="col-span-2 flex w-full min-w-0 flex-col bg-black py-3 text-white sm:py-4">
+          <div className="flex w-full min-w-0 flex-col bg-black sm:col-span-2 py-3 text-white sm:py-4">
             <p
               lang="fr"
               className={`text-pretty leading-[1.25] text-white [hyphens:none] ${TYPO_BLOCK_SUBTITLE_CLASS}`}
